@@ -20,3 +20,25 @@ export interface Attendance {
   date: string;
   status: AttendanceStatus;
 }
+
+export interface Note {
+  id: string;
+  playerId: string;
+  content: string;
+  createdAt: string | null;
+}
+
+// Asistente IA (POST /teams/{team_id}/ask)
+export interface AskSource {
+  note_id: string;
+  player_id: string;
+  player_name: string;
+  created_at: string;
+  content: string;
+  distance: number;
+}
+
+export interface AskResponse {
+  answer: string;
+  sources: AskSource[];
+}

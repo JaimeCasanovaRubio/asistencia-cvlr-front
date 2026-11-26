@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Login } from './pages/Login';
+import { TeamAssistant } from './pages/TeamAssistant';
 import { api } from './api/client';
 import type { Team, Player, Attendance, TrainingDays } from './types';
 import { getTrainingDatesForTeam } from './utils/dates';
@@ -433,6 +434,10 @@ export default function App() {
               </option>
             ))}
           </select>
+
+          <a href={`#/team-assistant?id=${team.id}`} className="btn-main inline-block mt-3">
+            🤖 Preguntar al asistente
+          </a>
         </div>
 
         <div className="card">
@@ -551,6 +556,19 @@ export default function App() {
               Abrir
             </a>
           </div>
+
+          <div className="row">
+            <div>
+              <b>Asistente IA</b>
+              <div className="muted">Pregunta sobre sus notas y asistencia</div>
+            </div>
+            <a
+              href={`#/team-assistant?id=${team.id}&player=${player.id}`}
+              className="btn-main"
+            >
+              Abrir
+            </a>
+          </div>
         </div>
       </div>
     );
@@ -648,6 +666,33 @@ export default function App() {
           </div>
         </div>
       </div>
+    );
+  }
+
+  // ------------------------------------------------------------
+  // PANTALLA 5: Asistente IA (#/team-assistant?id=...[&player=...])
+  // ------------------------------------------------------------
+  if (path === '#/team-assistant') {
+    const team = teams.find((t) => t.id === activeTeamId);
+
+    if (!team) {
+      return (
+        <div className="container-app">
+          <div className="card">
+            <p className="muted">Cargando equipo...</p>
+            <a href="#/">← Volver a equipos</a>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <TeamAssistant
+        key={`${team.id}-${notesPlayerId}`}
+        team={team}
+        players={players}
+        initialPlayerId={notesPlayerId}
+      />
     );
   }
 
