@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Login } from './pages/Login';
 import { TeamAssistant } from './pages/TeamAssistant';
+import { Trainings } from './pages/Trainings';
+import { TrainingScan } from './pages/TrainingScan';
 import { api } from './api/client';
 import type { Team, Player, Attendance, TrainingDays } from './types';
 import { getTrainingDatesForTeam } from './utils/dates';
@@ -435,9 +437,14 @@ export default function App() {
             ))}
           </select>
 
-          <a href={`#/team-assistant?id=${team.id}`} className="btn-main inline-block mt-3">
-            🤖 Preguntar al asistente
-          </a>
+          <div className="flex flex-wrap gap-2 mt-3">
+            <a href={`#/team-assistant?id=${team.id}`} className="btn-main inline-block">
+              🤖 Preguntar al asistente
+            </a>
+            <a href={`#/trainings?id=${team.id}`} className="btn-main inline-block">
+              🏐 Entrenos
+            </a>
+          </div>
         </div>
 
         <div className="card">
@@ -694,6 +701,31 @@ export default function App() {
         initialPlayerId={notesPlayerId}
       />
     );
+  }
+
+  // ------------------------------------------------------------
+  // PANTALLA 6: Entrenos (#/trainings?id=...) y escáner (#/trainings-scan?id=...)
+  // ------------------------------------------------------------
+  if (path === '#/trainings-scan') {
+    // La cámara no necesita esperar a que carguen los equipos.
+    return <TrainingScan teamId={activeTeamId} />;
+  }
+
+  if (path === '#/trainings') {
+    const team = teams.find((t) => t.id === activeTeamId);
+
+    if (!team) {
+      return (
+        <div className="container-app">
+          <div className="card">
+            <p className="muted">Cargando equipo...</p>
+            <a href="#/">← Volver a equipos</a>
+          </div>
+        </div>
+      );
+    }
+
+    return <Trainings key={team.id} team={team} />;
   }
 
   // ------------------------------------------------------------

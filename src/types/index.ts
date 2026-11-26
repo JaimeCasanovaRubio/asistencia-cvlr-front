@@ -42,3 +42,29 @@ export interface AskResponse {
   answer: string;
   sources: AskSource[];
 }
+
+// Entrenos
+export interface ExerciseFields {
+  title: string;
+  objective: string | null;
+  duration_min: number | null;
+  material: string | null;
+  description: string;
+}
+
+export interface Exercise extends ExerciseFields {
+  id: string;
+  source: 'foto' | 'manual';
+  created_at: string;
+}
+
+export interface ManualSource {
+  source: string;
+  chunks: number;
+  uploaded_at: string;
+}
+
+export interface TrainingSources {
+  exercises: { id: string; title: string }[];
+  manual: { source: string; page: number | null }[];
+}
